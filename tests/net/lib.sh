@@ -308,7 +308,10 @@ add_if() {
 	ip link add "$_if" type veth peer name "${_if}p"
 	ip link set "$_if" netns "$NS"
 	ip link set "${_if}p" master "$BR" up
-	in_ns ip link set "$_if" up
+}
+
+is_up() {
+	in_ns ip link show "${1:-$IF}" | grep -q '[<,]UP[,>]'
 }
 
 write_lease() {
