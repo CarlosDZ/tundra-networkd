@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 #define SERVER_CLIENTS 16
-#define SERVER_LINE_MAX 256
+#define SERVER_LINE_MAX 1024
 #define SERVER_OUT_MAX 16384
 
 struct client {
