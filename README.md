@@ -83,9 +83,10 @@ administered) or a fixed unicast address. In `interfaces` it is the base of the
 interface; in a profile it overrides the base for that network. See
 [MAC address](#mac-address).
 
-DNS goes to `/run/tundra/network/resolv.conf` and nowhere else: link
-`/etc/resolv.conf` to it to follow the active connections, ordered by metric,
-three servers at most.
+DNS goes to `/run/tundra/network/resolv.conf` and nowhere else: the active
+connections, ordered by metric, three servers at most. Installing the package
+links `/etc/resolv.conf` to it when that path is empty; a file or link already
+there is left alone.
 
 ## Behaviour
 

@@ -4,5 +4,9 @@ post)
 	# The daemon writes the profiles asked through its control socket.
 	chown root:tundra-network etc/tundra/network
 	chmod 2770 etc/tundra/network
+	# Not even a dangling link is replaced: what is there is the user's.
+	if [ ! -e etc/resolv.conf ] && [ ! -L etc/resolv.conf ]; then
+		ln -s /run/tundra/network/resolv.conf etc/resolv.conf
+	fi
 	;;
 esac
